@@ -5,101 +5,113 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hearthlands</title>
 <meta name="claude:search" content="Hearthlands is a hex-tile settlement board game played in the browser against computer opponents or friends on one device. Players harvest resources on dice rolls, trade, and build paths, camps, towns and ships on an illustrated island board. Optional modules add sea exploration with fog, raiders, an event deck and a merchant. A resource-trading strategy game in the style of classic hex-and-dice settlement games.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--wood:#5a3a22;--wood2:#3e2716;--parch:#f3e6c8;--ink:#2b1d12;--gold:#e7b84a;--accent:#b5452f}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);
-  background:radial-gradient(ellipse at 50% 40%,#7a5131 0%,#4a2f1b 60%,#2d1c10 100%)}
-h1,h2,h3,.serif{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif}
-button{font:inherit;cursor:pointer;border:1px solid #6b4a2b;border-radius:8px;background:linear-gradient(#fff6df,#e9d6ab);color:var(--ink);
-  padding:7px 12px;box-shadow:0 2px 0 #6b4a2b;transition:transform .06s}
-button:hover:not(:disabled){filter:brightness(1.06)}
-button:active:not(:disabled){transform:translateY(2px);box-shadow:0 0 0 #6b4a2b}
-button:disabled{opacity:.42;cursor:not-allowed}
-button.primary{background:linear-gradient(#f6c75c,#d99a2b);font-weight:700}
-button.on{outline:3px solid #fff;outline-offset:1px}
-/* ---------- setup ---------- */
-#setup{max-width:760px;margin:30px auto;padding:28px 34px;background:var(--parch);border-radius:14px;box-shadow:0 20px 60px #0008, inset 0 0 0 3px #c9a96a}
-#setup h1{margin:0 0 2px;font-size:44px;letter-spacing:1px;color:#6a2f1c}
-#setup .sub{margin:0 0 18px;color:#6d5338;font-style:italic}
-.prow{display:grid;grid-template-columns:28px 1fr 120px;gap:8px;align-items:center;margin:6px 0}
-.prow input,.prow select,#setup select,#setup input[type=number]{font:inherit;padding:6px 8px;border:1px solid #b89a66;border-radius:6px;background:#fffaf0}
-.swatch{width:24px;height:24px;border-radius:50%;border:2px solid #0006}
-.mods{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.mod{display:flex;gap:10px;align-items:flex-start;background:#fffaf0;border:1px solid #d7bd8a;border-radius:10px;padding:10px 12px}
-.mod b{display:block}
-.mod small{color:#6d5338}
-.mod input{margin-top:4px;transform:scale(1.25)}
-.setline{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:10px 0}
-/* ---------- game ---------- */
-#game{display:grid;grid-template-columns:1fr 300px;grid-template-rows:1fr auto;height:100vh}
-#boardWrap{position:relative;overflow:hidden;min-height:0}
+:root{--bg:#171B18;--panel:#232923;--panel2:#2b322b;--line:#3a433a;--text:#F2EBDD;--muted:#a9a292;--accent:#D0AE69;--paper:none}
+*{box-sizing:border-box;min-width:0;font-variant-numeric:lining-nums;font-feature-settings:'lnum'}
+svg text{font-feature-settings:'lnum'}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;letter-spacing:.2px}
+.ri{width:1.25em;height:1.25em;vertical-align:-.3em}
+button{font:inherit;font-size:13px;cursor:pointer;border:1px solid #47513f;border-radius:6px;background:var(--panel2);color:var(--text);padding:7px 12px;transition:background .15s,border-color .15s}
+button:hover:not(:disabled){border-color:var(--accent);background:#333b32}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.35;cursor:not-allowed}
+button.primary{background:var(--accent);border-color:var(--accent);color:#1b1913;font-weight:600}
+button.primary:hover:not(:disabled){background:#dcbd7c}
+button.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}
+/* setup */
+#setup{max-width:780px;margin:32px auto;padding:30px 36px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 60px #000a}
+#setup h1{margin:0;font-size:52px;line-height:1.05;color:var(--text)}
+#setup .sub{margin:4px 0 20px;color:var(--muted);font-size:15px}
+#setup h3{color:var(--accent);font-size:22px}
+.prow{display:grid;grid-template-columns:26px 1fr 130px;gap:10px;align-items:center;margin:7px 0}
+.prow input,.prow select,#setup select,#setup input[type=number]{font:inherit;font-size:15px;padding:7px 9px;border:1px solid #47513f;border-radius:6px;background:#1c211c;color:var(--text)}
+.swatch{width:22px;height:22px;border-radius:50%;border:1px solid #0008;box-shadow:inset 0 -3px 0 #0004,inset 0 2px 0 #fff3}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin:12px 0}
+.mod{display:flex;gap:10px;align-items:flex-start;background:#1c211c;border:1px solid var(--line);border-radius:8px;padding:11px 13px;cursor:pointer}
+.mod:has(input:checked){border-color:var(--accent)}
+.mod b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:18px}
+.mod small{color:var(--muted);font-size:12.5px}
+.mod input{margin-top:5px;accent-color:var(--accent);transform:scale(1.2)}
+.setline{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:10px 0;color:var(--muted)}
+/* layout */
+#game{display:grid;grid-template-columns:minmax(0,1fr) 290px;grid-template-rows:minmax(0,1fr) auto;height:100vh}
+#boardWrap{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#2a2f28 0%,#1b1f1b 55%,#121512 100%)}
 #board{width:100%;height:100%;display:block}
-#side{grid-row:1/3;grid-column:2;background:linear-gradient(#f3e6c8,#e6d3a8);border-left:4px solid var(--wood2);display:flex;flex-direction:column;min-height:0}
-#bar{grid-column:1;background:linear-gradient(#4a2f1b,#2e1d10);border-top:3px solid #8a6238;padding:8px 12px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;color:#f3e6c8}
-#hint{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#000a;color:#fff;padding:7px 16px;border-radius:20px;font-size:14px;pointer-events:none;white-space:nowrap}
-#toast{position:absolute;left:50%;top:52px;transform:translateX(-50%);background:var(--parch);color:var(--ink);border:2px solid #8a6238;padding:10px 18px;border-radius:10px;
-  font-family:Georgia,serif;font-size:16px;box-shadow:0 8px 24px #0007;opacity:0;transition:opacity .3s;pointer-events:none;max-width:80%;text-align:center}
+#side{grid-row:1/3;grid-column:2;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+#bar{grid-column:1;background:#1c211c;border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+#hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#171b18e6;color:var(--text);border:1px solid var(--line);padding:6px 16px;border-radius:20px;font-size:13px;pointer-events:none;white-space:nowrap}
+#toast{position:absolute;left:50%;top:54px;transform:translateX(-50%);background:var(--panel);color:var(--text);border:1px solid var(--accent);padding:10px 18px;border-radius:8px;
+  font-family:"Cormorant Garamond",Georgia,serif;font-size:18px;font-weight:600;box-shadow:0 10px 30px #000a;opacity:0;transition:opacity .3s;pointer-events:none;max-width:80%;text-align:center}
 #toast.show{opacity:1}
-.pcard{margin:8px 10px 0;padding:8px 10px;border-radius:10px;background:#fffaf0;border:1px solid #cfb27b;position:relative}
-.pcard.active{box-shadow:0 0 0 3px var(--gold),0 4px 12px #0003}
-.pcard .top{display:flex;align-items:center;gap:8px;font-weight:700}
-.pcard .vp{margin-left:auto;font-family:Georgia,serif;font-size:20px}
-.pcard .meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:#5a4630;margin-top:4px}
-.badge{display:inline-block;font-size:11px;padding:1px 6px;border-radius:9px;background:#6a2f1c;color:#fff;margin-top:4px;margin-right:4px}
-.badge.g{background:#2e6b3f}.badge.b{background:#2f5d9c}.badge.y{background:#9c7a1f}
-#tracks{margin:8px 10px 0;font-size:13px}
-.track{display:flex;gap:3px;margin-top:4px}
-.track span{flex:1;height:14px;border-radius:3px;background:#d8c39a;border:1px solid #a88a58}
-.track span.f{background:#a8322a}
-#log{flex:1;overflow:auto;margin:8px 10px 10px;padding:8px;background:#fffaf0;border:1px solid #cfb27b;border-radius:10px;font-size:12.5px;line-height:1.45}
-#log div{border-bottom:1px dotted #e2cfa5;padding:2px 0}
-#log .t{font-weight:700;color:#6a2f1c;margin-top:4px}
-.sidehead{display:flex;justify-content:space-between;align-items:center;padding:8px 10px 0}
-.sidehead h3{margin:0;font-size:20px;color:#6a2f1c}
+.sidehead{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 4px}
+.sidehead h3{margin:0;font-size:24px;color:var(--text)}
 .sidehead button{padding:3px 8px;font-size:12px}
-#dice{display:flex;gap:6px;align-items:center;min-width:120px}
-.die{width:40px;height:40px;background:#fffaf0;border-radius:8px;border:2px solid #222;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:4px;box-shadow:0 3px 0 #000}
-.die i{width:7px;height:7px;border-radius:50%;background:#222;place-self:center}
-.die.red{background:#c9392b}.die.red i{background:#fff}
-.die.roll{animation:shake .5s}
-@keyframes shake{0%{transform:rotate(0)}25%{transform:rotate(25deg) translateY(-6px)}50%{transform:rotate(-20deg)}75%{transform:rotate(12deg) translateY(-3px)}100%{transform:rotate(0)}}
-.acard{background:var(--parch);color:var(--ink);border-radius:8px;padding:3px 8px;border:2px solid #8a6238;min-width:110px;text-align:center;font-family:Georgia,serif}
-.acard b{font-size:22px;display:block;line-height:1}
+.pcard{margin:8px 12px 0;padding:9px 11px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--pc)}
+.pcard.active{border-color:var(--accent);border-left-color:var(--pc);box-shadow:0 0 0 1px var(--accent)}
+.pcard .top{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.pcard .top small{font-weight:400;color:var(--muted)}
+.pcard .vp{margin-left:auto;font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:700;line-height:1}
+.pcard .vp small{font-size:12px;color:var(--muted)}
+.pcard .meta{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:11.5px;color:var(--muted);margin-top:5px}
+.pcard .meta b{color:var(--text);font-weight:600}
+.badge{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:9px;border:1px solid var(--accent);color:var(--accent);margin-top:6px;margin-right:4px}
+#tracks{margin:10px 12px 0;font-size:12.5px;color:var(--muted)}
+#tracks b{color:var(--text);font-weight:600}
+.track{display:flex;gap:3px;margin-top:5px}
+.track span{flex:1;height:8px;border-radius:2px;background:#353d34}
+.track span.f{background:#B4583A}
+#log{flex:1;overflow:auto;margin:10px 12px 12px;padding:8px 10px;background:#1c211c;border:1px solid var(--line);border-radius:8px;font-size:12px;line-height:1.5;color:#d9d1c1}
+#log div{border-bottom:1px solid #262c26;padding:2px 0}
+#log .t{font-family:"Cormorant Garamond",Georgia,serif;font-size:15px;font-weight:700;color:var(--accent);margin-top:5px}
+#who{font-size:13px;min-width:120px;color:var(--muted)}
+#who b{font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;color:var(--text)}
+#dice{display:flex;gap:7px;align-items:center;min-width:96px}
+.die{width:38px;height:38px;background:linear-gradient(145deg,#faf3e2,#e2d6bb);border-radius:8px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:5px;
+  box-shadow:inset 0 -2px 0 #0002,0 3px 0 #8f8166,0 6px 10px #0007}
+.die i{width:6.5px;height:6.5px;border-radius:50%;background:#2a241b;place-self:center;box-shadow:inset 0 1px 1px #000}
+.die.red{background:linear-gradient(145deg,#c76a4a,#9e4a31);box-shadow:inset 0 -2px 0 #0003,0 3px 0 #6b2f1d,0 6px 10px #0007}
+.die.red i{background:#f3ead3}
+.die.roll{animation:shake .55s}
+@keyframes shake{0%{transform:rotate(0)}25%{transform:rotate(28deg) translateY(-8px)}50%{transform:rotate(-20deg)}75%{transform:rotate(10deg) translateY(-3px)}100%{transform:rotate(0)}}
+.acard{background:#efe5cf var(--paper);color:#2a2419;border-radius:5px;padding:3px 10px;border:1px solid #b9a77f;min-width:110px;text-align:center;box-shadow:0 4px 10px #0007}
+.acard b{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;display:block;line-height:1}
 .acard small{font-size:10.5px}
-#hand{display:flex;gap:6px;align-items:flex-end}
-.rc{width:46px;height:64px;border-radius:7px;background:#fffaf0;border:2px solid #222;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
-  padding:3px 0;position:relative;color:#222;box-shadow:0 3px 0 #0008}
-.rc .ic{font-size:22px;margin-top:4px}
-.rc .n{font-weight:800;font-size:16px}
-.rc .lab{font-size:9px;text-transform:uppercase;letter-spacing:.5px}
-.rc.zero{opacity:.35}
-#who{font-family:Georgia,serif;font-size:15px;min-width:130px}
-#who b{font-size:18px}
-#actions{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
-#actions button{padding:6px 10px;font-size:13.5px}
+#hand{display:flex;gap:9px;align-items:flex-end;padding-top:6px}
+.rc{width:54px;height:76px;border-radius:5px;background:#efe5cf var(--paper);border:1px solid #b9a77f;box-shadow:0 2px 0 #0006,0 6px 12px #0006;
+  position:relative;display:flex;flex-direction:column;align-items:center;padding:7px 3px 5px;color:#2a2419}
+.rc::before{content:'';position:absolute;inset:3px;border:1px solid #cdbb93;border-radius:3px;pointer-events:none}
+.rc .band{position:absolute;top:3px;left:3px;right:3px;height:3px;border-radius:2px 2px 0 0}
+.rc .ic svg{width:36px;height:36px;margin-top:4px;filter:drop-shadow(0 1px 1px #0004)}
+.rc .lab{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:12.5px;margin-top:auto}
+.rc .n{position:absolute;top:-8px;right:-8px;background:var(--bg);color:var(--text);border:1px solid var(--accent);border-radius:50%;width:22px;height:22px;font-size:12px;display:grid;place-items:center;font-weight:600}
+.rc.zero{opacity:.35;filter:saturate(.3)}
+#actions{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto;justify-content:flex-end}
 /* modal */
-#modal{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;z-index:50}
+#modal{position:fixed;inset:0;background:#0b0d0bcc;display:flex;align-items:center;justify-content:center;z-index:50;padding:12px}
 #modal[hidden]{display:none}
-.box{background:var(--parch);border-radius:14px;padding:20px 24px;min-width:340px;max-width:620px;max-height:90vh;overflow:auto;box-shadow:0 20px 60px #000a,inset 0 0 0 3px #c9a96a}
-.box h2{margin:0 0 8px;color:#6a2f1c}
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
-.step{background:#fffaf0;border:1px solid #cfb27b;border-radius:10px;text-align:center;padding:6px 4px}
-.step .ic{font-size:24px}
-.step .ct{font-size:20px;font-weight:800}
-.step button{padding:1px 9px;margin:2px}
-.row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
-.scroll{display:flex;gap:10px;align-items:center;background:#fffaf0;border:1px solid #cfb27b;border-radius:10px;padding:8px 10px;margin:6px 0}
-.scroll b{display:block}
-.scroll small{color:#6d5338}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 24px;min-width:min(340px,100%);max-width:640px;max-height:90vh;overflow:auto;box-shadow:0 24px 60px #000c}
+.box h2{margin:0 0 8px;font-size:28px;color:var(--text)}
+.box b{color:var(--text)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0}
+.step{background:var(--panel2);border:1px solid var(--line);border-radius:8px;text-align:center;padding:7px 4px;color:var(--text)}
+.step .ic svg{width:30px;height:30px}
+.step .ct{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:700}
+.step button{padding:1px 10px;margin:2px}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.scroll{display:flex;gap:12px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin:6px 0}
+.scroll b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:18px}
+.scroll small{color:var(--muted)}
 .scroll button{margin-left:auto}
-.costs{font-size:12.5px;line-height:1.7}
-.costs td{padding:1px 8px 1px 0}
-.small{font-size:12.5px;color:#6d5338}
-@media (max-width:900px){#game{grid-template-columns:1fr;grid-template-rows:60vh auto auto}#side{grid-row:3;grid-column:1;max-height:50vh}}
+.costs{font-size:13px;line-height:1.9;color:var(--text)}
+.costs td{padding:1px 12px 1px 0}
+.small{font-size:12.5px;color:var(--muted)}
 .hot{cursor:pointer}
-@keyframes pulse{0%,100%{opacity:.95}50%{opacity:.45}}
-.hot.pv{animation:pulse 1.1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.hot.pv{animation:pulse 1.2s infinite}
+@media (prefers-reduced-motion:reduce){.hot.pv,.die.roll{animation:none}}
+@media (max-width:900px){#game{grid-template-columns:1fr;grid-template-rows:62vh auto auto;height:auto}#side{grid-row:3;grid-column:1;max-height:60vh;border-left:0;border-top:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -115,12 +127,12 @@ button.on{outline:3px solid #fff;outline-offset:1px}
   <div id="prows"></div>
   <h3 style="margin:16px 0 4px">Expansion modules</h3>
   <div class="mods">
-    <label class="mod"><input type="checkbox" id="mSea"><span><b>⛵ Sea Lanes &amp; Fog</b><small>A bigger world: the home island, outlying islands and unexplored fog. Build ships, reveal new land, claim discovery points. Includes Glimmer Vales, which yield a resource of your choice.</small></span></label>
-    <label class="mod"><input type="checkbox" id="mRaid"><span><b>🛡️ Raiders &amp; Wardens</b><small>Each roll of doubles moves the raider fleet closer. Hire wardens to defend your towns. Those who defend the realm are rewarded; those who don't lose a town.</small></span></label>
-    <label class="mod"><input type="checkbox" id="mAlm"><span><b>📜 The Almanac</b><small>Dice are replaced by a 36-card deck with the same odds. Some cards bring events: Bumper Harvest, Rockslide, Market Day…</small></span></label>
-    <label class="mod"><input type="checkbox" id="mMer"><span><b>🐫 The Merchant</b><small>Merchant scrolls join the deck. Put the merchant next to your camp to trade that terrain at 2:1 and hold +1 point.</small></span></label>
-    <label class="mod"><input type="checkbox" id="mSbp"><span><b>🔨 Build Between Turns</b><small>After each turn, every other player may build (no trading). Turned on for you with 5–6 players.</small></span></label>
-    <label class="mod"><input type="checkbox" id="mFriendly"><span><b>🕊️ Gentle Storm</b><small>The Storm can't strike players with 2 points or fewer.</small></span></label>
+    <label class="mod"><input type="checkbox" id="mSea"><span><b>Sea Lanes &amp; Fog</b><small>A bigger world: the home island, outlying islands and unexplored fog. Build ships, reveal new land, claim discovery points. Includes Glimmer Vales, which yield a resource of your choice.</small></span></label>
+    <label class="mod"><input type="checkbox" id="mRaid"><span><b>Raiders &amp; Wardens</b><small>Each roll of doubles moves the raider fleet closer. Hire wardens to defend your towns. Those who defend the realm are rewarded; those who don't lose a town.</small></span></label>
+    <label class="mod"><input type="checkbox" id="mAlm"><span><b>The Almanac</b><small>Dice are replaced by a 36-card deck with the same odds. Some cards bring events: Bumper Harvest, Rockslide, Market Day…</small></span></label>
+    <label class="mod"><input type="checkbox" id="mMer"><span><b>The Merchant</b><small>Merchant scrolls join the deck. Put the merchant next to your camp to trade that terrain at 2:1 and hold +1 point.</small></span></label>
+    <label class="mod"><input type="checkbox" id="mSbp"><span><b>Build Between Turns</b><small>After each turn, every other player may build (no trading). Turned on for you with 5–6 players.</small></span></label>
+    <label class="mod"><input type="checkbox" id="mFriendly"><span><b>Gentle Storm</b><small>The Storm can't strike players with 2 points or fewer.</small></span></label>
   </div>
   <div class="row"><button class="primary" id="startBtn" style="font-size:18px;padding:10px 26px">Begin</button></div>
 </div>
@@ -156,24 +168,31 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms*SPEED));
 
 const RES=['timber','clay','grain','fiber','iron'];
 const RN={timber:'Timber',clay:'Clay',grain:'Grain',fiber:'Flax',iron:'Iron'};
-const RI={timber:'🌲',clay:'🧱',grain:'🌾',fiber:'🧶',iron:'⛏️'};
-const RCOL={timber:'#2f6b34',clay:'#b65a36',grain:'#d8a92c',fiber:'#7ab0cf',iron:'#6d717d'};
+const ICON={
+  timber:'<circle cx="10" cy="21" r="6.5" fill="#b07a48" stroke="#5e3b20" stroke-width="1.2"/><circle cx="22" cy="21" r="6.5" fill="#b8814d" stroke="#5e3b20" stroke-width="1.2"/><circle cx="16" cy="10.5" r="6.5" fill="#a97244" stroke="#5e3b20" stroke-width="1.2"/><g fill="none" stroke="#7d5230" stroke-width=".9"><circle cx="10" cy="21" r="3.6"/><circle cx="22" cy="21" r="3.6"/><circle cx="16" cy="10.5" r="3.6"/></g><g fill="#5e3b20"><circle cx="10" cy="21" r="1"/><circle cx="22" cy="21" r="1"/><circle cx="16" cy="10.5" r="1"/></g>',
+  clay:'<g stroke="#6e2e1f" stroke-width="1.1"><rect x="3" y="19" width="12.5" height="7" rx="1" fill="#b85b43"/><rect x="16.5" y="19" width="12.5" height="7" rx="1" fill="#a9503a"/><rect x="9.5" y="11" width="12.5" height="7" rx="1" fill="#c56a50"/></g><path d="M4.5,20.6H14M18,20.6H27.5M11,12.6H20.5" stroke="#e39a7f" stroke-width="1"/>',
+  grain:'<g stroke="#8a6a2a" stroke-width="1.2" fill="none"><path d="M16,30 L10,7"/><path d="M16,30 L16,4"/><path d="M16,30 L22,7"/></g><g fill="#D8B66C" stroke="#9c7a30" stroke-width=".6"><ellipse cx="10.5" cy="9" rx="1.7" ry="3"/><ellipse cx="11.6" cy="13.5" rx="1.7" ry="3"/><ellipse cx="16" cy="6" rx="1.7" ry="3"/><ellipse cx="16" cy="11" rx="1.7" ry="3"/><ellipse cx="16" cy="16" rx="1.7" ry="3"/><ellipse cx="21.5" cy="9" rx="1.7" ry="3"/><ellipse cx="20.4" cy="13.5" rx="1.7" ry="3"/></g><path d="M12.5,22 Q16,24 19.5,22" stroke="#7b5b25" stroke-width="2" fill="none"/>',
+  fiber:'<g stroke="#6f8440" stroke-width="1.1" fill="none"><path d="M16,30 L8,8"/><path d="M16,30 L12,5"/><path d="M16,30 L16,4"/><path d="M16,30 L20,5"/><path d="M16,30 L24,8"/></g><rect x="12" y="19.5" width="8" height="3.2" rx="1" fill="#c9a96a" stroke="#8a6d3a" stroke-width=".7"/><g fill="#6f8fc9" stroke="#45639a" stroke-width=".5"><circle cx="8" cy="8" r="2.3"/><circle cx="12" cy="5" r="2.3"/><circle cx="16" cy="4" r="2.3"/><circle cx="20" cy="5" r="2.3"/><circle cx="24" cy="8" r="2.3"/></g><g fill="#f4efe3"><circle cx="8" cy="8" r=".8"/><circle cx="16" cy="4" r=".8"/><circle cx="24" cy="8" r=".8"/></g>',
+  iron:'<polygon points="5,22 9,10 19,5 27,13 25,25 12,28" fill="#8c9ba6" stroke="#46525b" stroke-width="1.2" stroke-linejoin="round"/><polygon points="9,10 19,5 17,15" fill="#c6d1d8"/><polygon points="17,15 27,13 25,25" fill="#66737d"/><polygon points="5,22 9,10 17,15 12,28" fill="#9eabb4"/><path d="M17,15 L12,28" stroke="#46525b" stroke-width=".7"/>'
+};
+const RI=Object.fromEntries(Object.entries(ICON).map(([k,v])=>[k,`<svg class="ri" viewBox="0 0 32 32" aria-label="${k}">${v}</svg>`]));
+const RCOL={timber:'#4D8751',clay:'#B85B43',grain:'#D8B66C',fiber:'#6f8fc9',iron:'#8c9ba6'};
 const TER={
-  forest:{name:'Pinewood',res:'timber',fill:'#4b8a45',dark:'#2c5a2c'},
-  pits:{name:'Clay Pits',res:'clay',fill:'#cf7a4f',dark:'#93472a'},
-  fields:{name:'Grainfields',res:'grain',fill:'#e8c457',dark:'#b38a22'},
-  meadow:{name:'Flax Meadow',res:'fiber',fill:'#a9d08a',dark:'#6c9c55'},
-  peaks:{name:'Iron Peaks',res:'iron',fill:'#9a9ca6',dark:'#5e606b'},
-  waste:{name:'Badlands',res:null,fill:'#dcc597',dark:'#a88d5c'},
-  glimmer:{name:'Glimmer Vale',res:'any',fill:'#f4d965',dark:'#c79b18'},
-  sea:{name:'Sea',res:null,fill:'#3d82b5',dark:'#2a5f88'},
-  fog:{name:'Unexplored',res:null,fill:'#a4adb3',dark:'#6f7a80'}
+  forest:{name:'Pinewood',res:'timber',fill:'#4D8751'},
+  pits:{name:'Clay Hills',res:'clay',fill:'#B85B43'},
+  fields:{name:'Grainfields',res:'grain',fill:'#D8B66C'},
+  meadow:{name:'Flax Meadow',res:'fiber',fill:'#6E9A48'},
+  peaks:{name:'Iron Peaks',res:'iron',fill:'#A9B8C2'},
+  waste:{name:'Badlands',res:null,fill:'#E0D3A7'},
+  glimmer:{name:'Glimmer Vale',res:'any',fill:'#cfb15c'},
+  sea:{name:'Sea',res:null,fill:'#477F9C'},
+  fog:{name:'Unexplored',res:null,fill:'#8f9ba1'}
 };
 const isLand=t=>t!=='sea'&&t!=='fog';
 const COST={path:{timber:1,clay:1},camp:{timber:1,clay:1,grain:1,fiber:1},town:{grain:2,iron:3},ship:{timber:1,fiber:1},scroll:{fiber:1,grain:1,iron:1},warden:{iron:1,grain:1,fiber:1}};
 const LIMIT={path:15,camp:5,town:4,ship:15};
 const MAXWARDEN=6, RAID_AT=6;
-const COLORS=[['#d6402f','Crimson'],['#3567cc','Azure'],['#f4f1e6','Ivory'],['#ea8a1f','Amber'],['#2a9a63','Jade'],['#8c4fcf','Violet']];
+const COLORS=[['#B4583A','Terracotta'],['#3D6E93','Ocean'],['#C9982F','Mustard'],['#4E7A45','Forest'],['#E3D9C2','Ivory'],['#7A4F72','Plum']];
 const NAMES=['You','Brannoc','Isolde','Tamsin','Ferrum','Odalys'];
 const SCROLLS={
   sentinel:{name:'Sentinel',icon:'🗡️',desc:'Move the Storm and take a card from a player beside it. Counts toward Strongest Guard.'},
@@ -351,7 +370,7 @@ function vp(p,withHidden=true){
 }
 
 function log(msg,cls){G.log.unshift({msg,cls}); if(G.log.length>150)G.log.pop(); renderLog();}
-const pn=p=>`<b style="color:${p.color==='#f4f1e6'?'#8a7d55':p.color}">${p.name}</b>`;
+const pn=p=>`<b style="color:${shade(p.color,1.3)}">${p.name}</b>`;
 const resList=o=>Object.entries(o).filter(([,n])=>n>0).map(([r,n])=>`${n} ${RI[r]}`).join(' ');
 
 /* ============================================================
@@ -471,7 +490,7 @@ function buyScroll(p){
   if(!G.scrollDeck.length)return;
   pay(p,COST.scroll); const s=G.scrollDeck.pop(); p.fresh.push(s);
   log(`${pn(p)} buys a scroll.`); sfx.coin();
-  if(!p.ai&&!(G.sbp!=null&&G.players[G.sbp].ai)) toast(`You drew: ${SCROLLS[s].icon} ${SCROLLS[s].name}`);
+  if(!p.ai&&!(G.sbp!=null&&G.players[G.sbp].ai)) toast(`You drew a scroll: ${SCROLLS[s].name}`);
   render(); checkWin();
 }
 function hireWarden(p){pay(p,COST.warden);p.wardens++;log(`${pn(p)} hires a warden (${p.wardens}).`);sfx.build();render();}
@@ -502,8 +521,8 @@ async function doRoll(){
   else{a=1+rnd(6);b=1+rnd(6);sum=a+b;raid=a===b;}
   G.lastRoll={a,b,sum,ev,raid,anim:true}; sfx.dice(); render(); G.lastRoll.anim=false;
   await sleep(650);
-  log(`${pn(p)} ${G.opts.almanac?'draws':'rolls'} <b>${sum}</b>${raid&&G.opts.raiders?' ⚓':''}.`);
-  if(ev){log(`📜 <b>${EVENTS[ev].name}</b>: ${EVENTS[ev].text}`);toast(`📜 ${EVENTS[ev].name}: ${EVENTS[ev].text}`);
+  log(`${pn(p)} ${G.opts.almanac?'draws':'rolls'} <b>${sum}</b>${raid&&G.opts.raiders?' (raiders advance)':''}.`);
+  if(ev){log(`Almanac · <b>${EVENTS[ev].name}</b>: ${EVENTS[ev].text}`);toast(`${EVENTS[ev].name}: ${EVENTS[ev].text}`);
     if(ev==='winds')G.ts.winds=true; if(ev==='calm')G.ts.calm=true; if(ev==='builders')G.ts.freePath=1;}
   if(sum===7) await sevenFlow(p);
   else await produce(sum,ev);
@@ -511,7 +530,7 @@ async function doRoll(){
   if(ev==='tithe'){G.players.forEach(q=>{if(hand(q)>7){const r=randomCard(q);q.hand[r]--;log(`${pn(q)} pays a tithe.`);}});}
   if(ev==='gift'){const vs=G.players.map(q=>vp(q,false)),mx=Math.max(...vs),mn=Math.min(...vs);
     if(mx>mn){const leader=G.players[vs.indexOf(mx)];G.players.filter((q,i)=>vs[i]===mn).forEach(q=>{const r=randomCard(leader);if(r){leader.hand[r]--;q.hand[r]++;log(`${pn(q)} receives a gift from ${pn(leader)}.`);}});}}
-  if(G.opts.raiders&&raid){G.raid.track++;log(`⚓ The raider fleet draws closer (${G.raid.track}/${RAID_AT}).`);
+  if(G.opts.raiders&&raid){G.raid.track++;log(`The raider fleet draws closer (${G.raid.track}/${RAID_AT}).`);
     if(G.raid.track>=RAID_AT) await resolveRaid();}
   render();
 }
@@ -542,7 +561,7 @@ async function produce(sum,ev){
 }
 
 async function sevenFlow(p){
-  sfx.bad(); toast('⛈️ A 7! The Storm stirs…');
+  sfx.bad(); toast('A seven. The Storm stirs…');
   for(const q of G.players){
     const n=hand(q); if(n<=7)continue; const d=Math.floor(n/2);
     if(q.ai){aiDiscard(q,d);log(`${pn(q)} loses ${d} cards to the Storm.`);}
@@ -576,12 +595,12 @@ async function resolveRaid(){
   const strength=G.verts.filter(v=>v.b&&v.b.kind==='town').length;
   const def=G.players.map(p=>p.wardens), total=def.reduce((a,b)=>a+b,0);
   sfx.bad();
-  log(`⚔️ <b>The raiders land!</b> Their strength: ${strength} (one per town). Wardens: ${total}.`,'t');
-  if(strength===0){toast('⚔️ The raiders find no towns to plunder and sail away.');log('No towns to plunder; the raiders leave.');}
+  log(`<b>The raiders land!</b> Their strength: ${strength} (one per town). Wardens: ${total}.`,'t');
+  if(strength===0){toast('The raiders find no towns to plunder and sail away.');log('No towns to plunder; the raiders leave.');}
   else if(total>=strength){
     const mx=Math.max(...def), top=G.players.filter(p=>p.wardens===mx);
-    if(top.length===1){top[0].tokens.shield++;log(`${pn(top[0])} is hailed <b>Shield of the Realm</b>: +1 point.`);toast(`⚔️ Raiders driven back! ${top[0].name} is Shield of the Realm (+1 VP).`);}
-    else{top.forEach(p=>{if(G.scrollDeck.length)p.fresh.push(G.scrollDeck.pop());});log(`Raiders driven back! ${top.map(pn).join(', ')} each receive a scroll.`);toast('⚔️ Raiders driven back! The top defenders receive scrolls.');}
+    if(top.length===1){top[0].tokens.shield++;log(`${pn(top[0])} is hailed <b>Shield of the Realm</b>: +1 point.`);toast(`Raiders driven back! ${top[0].name} is Shield of the Realm (+1 VP).`);}
+    else{top.forEach(p=>{if(G.scrollDeck.length)p.fresh.push(G.scrollDeck.pop());});log(`Raiders driven back! ${top.map(pn).join(', ')} each receive a scroll.`);toast('Raiders driven back! The top defenders receive scrolls.');}
   }else{
     const owners=G.players.filter(p=>countB(p,'town')>0);
     const mn=Math.min(...owners.map(p=>p.wardens));
@@ -589,7 +608,7 @@ async function resolveRaid(){
       const t=G.verts.filter(v=>v.b&&v.b.p===p.id&&v.b.kind==='town').sort((a,b)=>townVal(a)-townVal(b))[0];
       t.b.kind='camp'; log(`${pn(p)}'s weakest town is sacked back to a camp!`);
     });
-    toast('⚔️ The raiders overwhelm the realm! The weakest defenders lose a town.');
+    toast('The raiders overwhelm the realm! The weakest defenders lose a town.');
   }
   G.players.forEach(p=>p.wardens=Math.floor(p.wardens/2));
   log(`Wardens return home tired: half stay on duty.`);
@@ -603,7 +622,7 @@ const townVal=v=>v.hexes.reduce((s,h)=>s+pips(G.hexes[h].num),0);
 async function playScroll(p,type){
   const i=p.scrolls.indexOf(type); if(i<0)return;
   p.scrolls.splice(i,1); G.ts.played=true;
-  log(`${pn(p)} plays <b>${SCROLLS[type].icon} ${SCROLLS[type].name}</b>.`); sfx.coin();
+  log(`${pn(p)} plays <b>${SCROLLS[type].name}</b>.`); sfx.coin();
   if(type==='sentinel'){p.sentinels++;updateArmy(p);await moveStorm(p);}
   else if(type==='roadcrew'){
     for(let k=0;k<2;k++){
@@ -957,8 +976,8 @@ function scrollsModal(){
   const playable=t=>!sbp&&!G.ts.played&&t!=='monument'&&(G.ts.rolled||t==='sentinel')&&!G.busy;
   const list=allScrolls(p);
   modal(`<h2>Your scrolls</h2>${list.length?'':'<p class="small">You hold no scrolls. Buy one for 🧶 🌾 ⛏️.</p>'}
-    ${p.scrolls.map(t=>`<div class="scroll"><span style="font-size:26px">${SCROLLS[t].icon}</span><span><b>${SCROLLS[t].name}</b><small>${SCROLLS[t].desc}</small></span>${t==='monument'?'<small>counted</small>':`<button data-t="${t}" ${playable(t)?'':'disabled'}>Play</button>`}</div>`).join('')}
-    ${p.fresh.map(t=>`<div class="scroll" style="opacity:.7"><span style="font-size:26px">${SCROLLS[t].icon}</span><span><b>${SCROLLS[t].name}</b><small>Bought this turn: you can play it from your next turn.</small></span></div>`).join('')}
+    ${p.scrolls.map(t=>`<div class="scroll"><span style="flex:none;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#c4573e,#7d2a1c);color:#f3ead3;display:grid;place-items:center;font-family:Cormorant Garamond,Georgia,serif;font-weight:700;font-size:18px;box-shadow:0 2px 4px #0008">${SCROLLS[t].name[0]}</span><span><b>${SCROLLS[t].name}</b><small>${SCROLLS[t].desc}</small></span>${t==='monument'?'<small>counted</small>':`<button data-t="${t}" ${playable(t)?'':'disabled'}>Play</button>`}</div>`).join('')}
+    ${p.fresh.map(t=>`<div class="scroll" style="opacity:.7"><span style="flex:none;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#c4573e,#7d2a1c);color:#f3ead3;display:grid;place-items:center;font-family:Cormorant Garamond,Georgia,serif;font-weight:700;font-size:18px;box-shadow:0 2px 4px #0008">${SCROLLS[t].name[0]}</span><span><b>${SCROLLS[t].name}</b><small>Bought this turn: you can play it from your next turn.</small></span></div>`).join('')}
     <p class="small">You can play one scroll per turn. A Sentinel can be played before you roll.</p><div class="row"><button id="cl">Close</button></div>`);
   $('#cl').onclick=closeModal;
   $('#mbox').querySelectorAll('[data-t]').forEach(b=>b.onclick=async()=>{closeModal();G.busy=true;render();await playScroll(p,b.dataset.t);G.busy=false;render();});
@@ -966,7 +985,7 @@ function scrollsModal(){
 function costsModal(){
   const row=(n,k)=>`<tr><td><b>${n}</b></td><td>${resList(COST[k])}</td></tr>`;
   modal(`<h2>Building costs</h2><table class="costs">${row('Path','path')}${row('Camp (1 VP)','camp')}${row('Town (2 VP), upgrades a camp','town')}${row('Scroll','scroll')}${G.opts.sea?row('Ship','ship'):''}${G.opts.raiders?row('Warden','warden'):''}</table>
-    <p class="small">Pieces: 15 paths, 5 camps, 4 towns${G.opts.sea?', 15 ships':''}. Bank trades are 4:1, 3:1 at a ⚓ harbour, 2:1 at a resource harbour.</p><div class="row"><button id="cl">Close</button></div>`);
+    <p class="small">Pieces: 15 paths, 5 camps, 4 towns${G.opts.sea?', 15 ships':''}. Bank trades are 4:1, 3:1 at a general harbour, 2:1 at a resource harbour.</p><div class="row"><button id="cl">Close</button></div>`);
   $('#cl').onclick=closeModal;
 }
 function rulesModal(){
@@ -976,7 +995,7 @@ function rulesModal(){
   <p><b>Your turn:</b> roll. Every terrain showing that number gives 1 card to each camp beside it and 2 to each town. Then trade and build in any order, and end your turn.</p>
   <p><b>Rolling a 7:</b> anyone holding more than 7 cards discards half. The roller moves the ⛈️ Storm, which blocks that terrain, and takes a card from a player beside it.</p>
   <p><b>Rules for building:</b> camps must be at least two corners apart and joined to your paths. Towns upgrade camps.</p>
-  <p><b>Bonuses:</b> 🛤️ <b>Grand Route</b> (+2): longest unbroken route, 5 or more. 🗡️ <b>Strongest Guard</b> (+2): most Sentinels played, 3 or more.</p>
+  <p><b>Bonuses:</b><b>Grand Route</b> (+2): longest unbroken route, 5 or more. <b>Strongest Guard</b> (+2): most Sentinels played, 3 or more.</p>
   ${G.opts.sea?'<p><b>Sea Lanes:</b> ships join coastal camps and other ships; ships and paths only join at your own camp. Sailing or building next to fog reveals it, and new land pays you a card. Your first camp on each new island earns +1 point. Glimmer Vales yield any resource.</p>':''}
   ${G.opts.raiders?`<p><b>Raiders:</b> doubles move the fleet 1 step. At ${RAID_AT} it attacks with 1 strength per town on the board. If all wardens together match it, the top defender gets +1 point. If not, the players with the fewest wardens lose a town. After each raid, half of every player's wardens go home.</p>`:''}
   ${G.opts.almanac?'<p><b>Almanac:</b> a 36-card deck replaces the dice, with the same odds. Some cards carry events.</p>':''}
@@ -987,7 +1006,7 @@ function rulesModal(){
 }
 function showWin(p){
   const rows=G.players.slice().sort((a,b)=>vp(b)-vp(a)).map(q=>`<tr><td>${pn(q)}</td><td><b>${vp(q)}</b> points</td><td class="small">${countB(q,'camp')} camps · ${countB(q,'town')} towns${allScrolls(q).filter(s=>s==='monument').length?' · '+allScrolls(q).filter(s=>s==='monument').length+' monuments':''}</td></tr>`).join('');
-  modal(`<h2>🏆 ${p.name} wins!</h2><p>${p.ai?`${p.name} has built the greatest hearth in the land.`:'Your hearth is the greatest in the land!'}</p><table class="costs">${rows}</table>
+  modal(`<h2>${p.name} wins</h2><p>${p.ai?`${p.name} has built the greatest hearth in the land.`:'Your hearth is the greatest in the land!'}</p><table class="costs">${rows}</table>
     <div class="row"><button id="view">View the board</button><button class="primary" id="again">New game</button></div>`);
   $('#view').onclick=closeModal; $('#again').onclick=()=>location.reload();
 }
@@ -997,74 +1016,201 @@ function toast(msg){const t=$('#toast');t.innerHTML=msg;t.classList.add('show');
 /* ============================================================
    Rendering
    ============================================================ */
-function seeded(i){let s=(i*9301+49297)%233280;return()=>(s=(s*9301+49297)%233280)/233280;}
-function motif(h,hi){
-  const R=seeded(hi+7),pts=[];for(let k=0;k<7;k++){const a=k/7*Math.PI*2+R()*0.5,d=30+R()*10;pts.push([h.x+Math.cos(a)*d,h.y+Math.sin(a)*d*0.92]);}
-  const t=h.type,D=TER[t].dark;let s='';
-  if(t==='forest')pts.forEach(([x,y])=>{s+=`<rect x="${x-1.5}" y="${y+5}" width="3" height="5" fill="#5b3a1e"/><polygon points="${x},${y-12} ${x-8},${y+6} ${x+8},${y+6}" fill="${D}"/><polygon points="${x},${y-16} ${x-6},${y-2} ${x+6},${y-2}" fill="#3a7a3a"/>`;});
-  else if(t==='peaks')pts.slice(0,4).forEach(([x,y])=>{s+=`<polygon points="${x},${y-15} ${x-14},${y+8} ${x+14},${y+8}" fill="${D}"/><polygon points="${x},${y-15} ${x-5},${y-7} ${x+5},${y-7}" fill="#f2f2f2"/>`;});
-  else if(t==='fields')pts.forEach(([x,y])=>{s+=`<path d="M${x-7},${y+6} q3,-12 0,-16 M${x},${y+6} q2,-12 0,-18 M${x+7},${y+6} q-2,-12 0,-16" stroke="${D}" stroke-width="2" fill="none"/>`;});
-  else if(t==='pits')pts.forEach(([x,y])=>{s+=`<rect x="${x-9}" y="${y-5}" width="9" height="5" fill="${D}" stroke="#f0b08a" stroke-width=".6"/><rect x="${x}" y="${y-5}" width="9" height="5" fill="${D}" stroke="#f0b08a" stroke-width=".6"/><rect x="${x-4.5}" y="${y}" width="9" height="5" fill="${D}" stroke="#f0b08a" stroke-width=".6"/>`;});
-  else if(t==='meadow')pts.forEach(([x,y])=>{s+=`<path d="M${x},${y+8} v-10" stroke="${D}" stroke-width="1.5"/><circle cx="${x}" cy="${y-3}" r="3.4" fill="#5b8fd6"/><circle cx="${x-6}" cy="${y+2}" r="2.6" fill="#e9f2ff"/><circle cx="${x+6}" cy="${y+1}" r="2.6" fill="#5b8fd6"/>`;});
-  else if(t==='waste')pts.slice(0,5).forEach(([x,y])=>{s+=`<path d="M${x-10},${y} q10,-8 20,0" stroke="${D}" stroke-width="2" fill="none"/><path d="M${x-4},${y+6} l3,-4 l2,3 l3,-4" stroke="${D}" stroke-width="1.2" fill="none"/>`;});
-  else if(t==='glimmer')pts.forEach(([x,y])=>{s+=`<path d="M${x},${y-8} L${x+2},${y-2} L${x+8},${y} L${x+2},${y+2} L${x},${y+8} L${x-2},${y+2} L${x-8},${y} L${x-2},${y-2}Z" fill="#fff6c4" stroke="${D}" stroke-width=".8"/>`;});
-  else if(t==='sea')pts.slice(0,3).forEach(([x,y])=>{s+=`<path d="M${x-10},${y} q5,-5 10,0 t10,0" stroke="#6fa7d1" stroke-width="2" fill="none" opacity=".7"/>`;});
-  else if(t==='fog')s+=`<circle cx="${h.x-14}" cy="${h.y-6}" r="16" fill="#c3cacf"/><circle cx="${h.x+12}" cy="${h.y-10}" r="19" fill="#ccd2d6"/><circle cx="${h.x+2}" cy="${h.y+10}" r="18" fill="#bfc6cb"/><text x="${h.x}" y="${h.y+9}" text-anchor="middle" font-size="26" font-family="Georgia" fill="#6f7a80">?</text>`;
+/* ---------- textures (generated once) ---------- */
+function tex(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);return c.toDataURL();}
+const TX={};
+function makeTextures(){
+  if(TX.grain)return;
+  TX.grain=tex(160,160,(x,w,h)=>{const d=x.createImageData(w,h);for(let i=0;i<d.data.length;i+=4){const v=Math.random()<.5?0:255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=Math.random()*30;}x.putImageData(d,0,0);});
+  TX.walnut=tex(480,480,(x,w,h)=>{const d=x.createImageData(w,h);let i=0;
+    for(let y=0;y<h;y++)for(let X=0;X<w;X++){
+      const t=Math.sin((y+14*Math.sin(X/70)+5*Math.sin(X/17+y/40))/2.4)*.5+.5;
+      const k=Math.min(1,t*.45+Math.random()*.16+(Math.sin(y/37+X/300)*.5+.5)*.35);
+      d.data[i++]=30+k*62;d.data[i++]=19+k*38;d.data[i++]=11+k*21;d.data[i++]=255;}
+    x.putImageData(d,0,0);});
+  TX.paper=tex(180,180,(x,w,h)=>{const d=x.createImageData(w,h);for(let i=0;i<d.data.length;i+=4){const v=110+Math.random()*90;d.data[i]=v;d.data[i+1]=v*.9;d.data[i+2]=v*.72;d.data[i+3]=Math.random()*28;}x.putImageData(d,0,0);});
+  document.documentElement.style.setProperty('--paper',`url(${TX.paper})`);
+}
+function rngFor(i){let s=((i+1)*2654435761)%4294967296;return()=>(s=(s*1664525+1013904223)%4294967296)/4294967296;}
+function shade(c,f){const n=parseInt(c.slice(1),16);const ch=v=>Math.max(0,Math.min(255,Math.round(f>1?v+(255-v)*(f-1):v*f)));return`rgb(${ch(n>>16)},${ch((n>>8)&255)},${ch(n&255)})`;}
+const SERIF='Cormorant Garamond,Georgia,serif';
+const iconAt=(r,x,y,sz)=>`<svg x="${x-sz/2}" y="${y-sz/2}" width="${sz}" height="${sz}" viewBox="0 0 32 32">${ICON[r]}</svg>`;
+
+/* ---------- miniature terrain ---------- */
+function terrain(h,hi){
+  const R=rngFor(hi*7+3),x=h.x,y=h.y,t=h.type;let s='';
+  const pt=(a0=22,a1=48)=>{const a=R()*Math.PI*2,d=a0+R()*(a1-a0);return[x+Math.cos(a)*d,y+Math.sin(a)*d];};
+  const f=n=>n.toFixed(1);
+  if(t==='forest'){
+    for(let k=0;k<10;k++){const[a,b]=pt(5,50);s+=`<circle cx="${f(a)}" cy="${f(b)}" r="${f(6+R()*9)}" fill="#3d7343" opacity=".55"/>`;}
+    const trees=[];for(let k=0;k<18;k++){const[a,b]=pt(20,54);trees.push([a,b,.7+R()*.55]);}
+    trees.sort((a,b)=>a[1]-b[1]);
+    for(const[tx,ty,k]of trees){
+      s+=`<ellipse cx="${f(tx+5*k)}" cy="${f(ty+1.5)}" rx="${f(7.5*k)}" ry="${f(2.6*k)}" fill="#12260f" opacity=".5"/><rect x="${f(tx-1)}" y="${f(ty-3*k)}" width="2" height="${f(4*k)}" fill="#5a3b22"/>`;
+      for(let i=0;i<3;i++){const w=(8-i*2)*k,yb=ty-3*k-i*5*k,yt=yb-8*k;
+        s+=`<polygon points="${f(tx)},${f(yt)} ${f(tx-w)},${f(yb)} ${f(tx+w)},${f(yb)}" fill="#2a5630"/><polygon points="${f(tx)},${f(yt)} ${f(tx-w)},${f(yb)} ${f(tx)},${f(yb)}" fill="${i===2?'#6aa463':'#4c874d'}"/>`;}
+    }
+  }else if(t==='fields'){
+    for(let j=-7;j<=7;j++){const yy=y+j*8;
+      s+=`<rect x="${x-60}" y="${yy-4}" width="120" height="4" fill="${j%2?'#c4a057':'#e6ca88'}" opacity=".5"/>`;
+      let st='',hd='',hd2='';
+      for(let xx=x-58;xx<x+58;xx+=3.4+R()*1.8){const sx=xx+R()*1.2,sy=yy+R()*1.4;if(Math.hypot(sx-x,sy-y)<21)continue;const l=(R()-.5)*2.2;
+        st+=`M${f(sx)},${f(sy)}l${f(l)},-6`;const hs=`M${f(sx+l)},${f(sy-6)}l${f(l*.4)},-3`;if(R()<.5)hd+=hs;else hd2+=hs;}
+      s+=`<path d="${st}" stroke="#94722f" stroke-width=".8"/><path d="${hd}" stroke="#f2dc9c" stroke-width="2.3" stroke-linecap="round"/><path d="${hd2}" stroke="#d1a94f" stroke-width="2.3" stroke-linecap="round"/>`;
+    }
+  }else if(t==='pits'){
+    const m=[];for(let k=0;k<6;k++){const[a,b]=pt(18,46);m.push([a,b,13+R()*10,7+R()*5]);}
+    m.sort((a,b)=>a[1]-b[1]);
+    for(const[a,b,rx,ry]of m)s+=`<ellipse cx="${f(a+3)}" cy="${f(b+3)}" rx="${f(rx)}" ry="${f(ry)}" fill="#6f2e20" opacity=".55"/><ellipse cx="${f(a)}" cy="${f(b)}" rx="${f(rx)}" ry="${f(ry)}" fill="#c2664a"/><ellipse cx="${f(a-rx*.25)}" cy="${f(b-ry*.35)}" rx="${f(rx*.6)}" ry="${f(ry*.5)}" fill="#da8a69" opacity=".75"/>`;
+    for(let k=0;k<14;k++){const[a,b]=pt(18,54);const r=1.8+R()*2.8;
+      s+=`<ellipse cx="${f(a+1.2)}" cy="${f(b+1)}" rx="${f(r)}" ry="${f(r*.6)}" fill="#4f2016" opacity=".5"/><polygon points="${f(a-r)},${f(b)} ${f(a-r*.3)},${f(b-r*.9)} ${f(a+r)},${f(b-r*.3)} ${f(a+r*.6)},${f(b+r*.4)}" fill="${R()<.5?'#934532':'#dba38b'}"/>`;}
+  }else if(t==='peaks'){
+    for(let k=0;k<14;k++){const[a,b]=pt(20,56);const r=1.5+R()*2.2;s+=`<polygon points="${f(a-r)},${f(b)} ${f(a)},${f(b-r)} ${f(a+r)},${f(b+r*.3)}" fill="${R()<.5?'#8796a1':'#cbd5db'}"/>`;}
+    const ps=[];for(let k=0;k<4;k++){const[a,b]=pt(16,34);ps.push([a,b+10,15+R()*12,20+R()*17]);}
+    ps.sort((a,b)=>a[1]-b[1]);
+    for(const[px,py,w,hh]of ps){const ax=px+(R()-.5)*6,ay=py-hh,mx=px+w*.18;
+      s+=`<ellipse cx="${f(px+6)}" cy="${f(py+1)}" rx="${f(w)}" ry="${f(w*.25)}" fill="#33404a" opacity=".5"/>
+      <polygon points="${f(ax)},${f(ay)} ${f(px-w)},${f(py)} ${f(mx)},${f(py)}" fill="#c9d4db"/>
+      <polygon points="${f(ax)},${f(ay)} ${f(mx)},${f(py)} ${f(px+w)},${f(py)}" fill="#768792"/>
+      <path d="M${f(px-w*.6)},${f(py-hh*.3)}L${f(ax-w*.12)},${f(py-hh*.42)}M${f(px-w*.35)},${f(py-hh*.12)}L${f(mx-2)},${f(py-hh*.2)}M${f(mx+w*.2)},${f(py-hh*.25)}L${f(px+w*.65)},${f(py-hh*.18)}M${f(ax+2)},${f(py-hh*.6)}L${f(mx+w*.3)},${f(py-hh*.5)}" stroke="#5a6a75" stroke-width=".8" opacity=".75" fill="none"/>`;
+      if(hh>27)s+=`<polygon points="${f(ax)},${f(ay)} ${f(ax-w*.26)},${f(ay+hh*.26)} ${f(ax-w*.08)},${f(ay+hh*.2)} ${f(ax+1)},${f(ay+hh*.3)} ${f(ax+w*.14)},${f(ay+hh*.22)}" fill="#f3f5f6"/>`;}
+  }else if(t==='meadow'){
+    for(let k=0;k<9;k++){const[a,b]=pt(4,50);s+=`<ellipse cx="${f(a)}" cy="${f(b)}" rx="${f(8+R()*10)}" ry="${f(5+R()*6)}" fill="#86b35c" opacity=".45"/>`;}
+    let tf='';for(let k=0;k<55;k++){const[a,b]=pt(18,56);tf+=`M${f(a)},${f(b)}l-1.6,-4M${f(a)},${f(b)}l1.6,-4M${f(a)},${f(b)}l0,-5`;}
+    s+=`<path d="${tf}" stroke="#4b7631" stroke-width=".9"/>`;
+    for(let k=0;k<12;k++){const[a,b]=pt(20,54);s+=`<circle cx="${f(a)}" cy="${f(b)}" r="1.4" fill="${R()<.6?'#8fb0e0':'#f4efe3'}"/>`;}
+    const sh=[];for(let k=0;k<4;k++){const[a,b]=pt(24,44);sh.push([a,b,R()<.5?-1:1]);}
+    sh.sort((a,b)=>a[1]-b[1]);
+    for(const[a,b,d]of sh)s+=`<ellipse cx="${f(a+3)}" cy="${f(b+4.5)}" rx="7.5" ry="2.4" fill="#1d3812" opacity=".5"/><path d="M${f(a-3)},${f(b+1)}v3.6M${f(a+3)},${f(b+1)}v3.6" stroke="#2b2622" stroke-width="1.3"/>
+      <g fill="#f5f0e4" stroke="#c9c0ac" stroke-width=".5"><circle cx="${f(a-3)}" cy="${f(b-1)}" r="3.2"/><circle cx="${f(a+1)}" cy="${f(b-2.4)}" r="3.4"/><circle cx="${f(a+3.6)}" cy="${f(b-.4)}" r="3"/><circle cx="${f(a)}" cy="${f(b+.6)}" r="3.2"/></g>
+      <ellipse cx="${f(a+d*6.6)}" cy="${f(b-1.6)}" rx="2.3" ry="1.8" fill="#2b2622"/>`;
+  }else if(t==='waste'){
+    for(let k=0;k<6;k++){const yy=y-46+k*18+R()*6,amp=5+R()*7;
+      s+=`<path d="M${x-62},${f(yy)}Q${f(x-22)},${f(yy-amp)} ${f(x+8)},${f(yy)}T${x+72},${f(yy)}" stroke="#bfae7c" stroke-width="6" fill="none" opacity=".5"/><path d="M${x-62},${f(yy-2.5)}Q${f(x-22)},${f(yy-amp-2.5)} ${f(x+8)},${f(yy-2.5)}T${x+72},${f(yy-2.5)}" stroke="#f2e9cb" stroke-width="1.8" fill="none" opacity=".85"/>`;}
+    for(let k=0;k<4;k++){const[a,b]=pt(24,46);const r=3+R()*4;s+=`<ellipse cx="${f(a+2)}" cy="${f(b+1.5)}" rx="${f(r*1.1)}" ry="${f(r*.45)}" fill="#6f6045" opacity=".45"/><polygon points="${f(a-r)},${f(b)} ${f(a-r*.4)},${f(b-r)} ${f(a+r*.5)},${f(b-r*.8)} ${f(a+r)},${f(b)}" fill="#b2a184"/><polygon points="${f(a-r*.4)},${f(b-r)} ${f(a+r*.5)},${f(b-r*.8)} ${f(a+r)},${f(b)} ${f(a)},${f(b)}" fill="#8f7f63"/>`;}
+    for(let k=0;k<4;k++){const[a,b]=pt(22,50);s+=`<circle cx="${f(a)}" cy="${f(b)}" r="2" fill="#8a8a55"/><circle cx="${f(a+2)}" cy="${f(b-1)}" r="1.6" fill="#a3a36a"/>`;}
+  }else if(t==='glimmer'){
+    for(let k=0;k<9;k++){const[a,b]=pt(20,48);const k2=.7+R()*.7;
+      s+=`<ellipse cx="${f(a+3)}" cy="${f(b+1)}" rx="${f(5*k2)}" ry="${f(1.8*k2)}" fill="#6b5418" opacity=".45"/><polygon points="${f(a-3*k2)},${f(b)} ${f(a-3*k2)},${f(b-8*k2)} ${f(a)},${f(b-13*k2)} ${f(a+3*k2)},${f(b-8*k2)} ${f(a+3*k2)},${f(b)}" fill="#f7eab0"/><polygon points="${f(a)},${f(b-13*k2)} ${f(a+3*k2)},${f(b-8*k2)} ${f(a+3*k2)},${f(b)} ${f(a)},${f(b)}" fill="#c49c3b"/>`;}
+  }else if(t==='fog'){
+    for(let k=0;k<6;k++){const[a,b]=pt(4,34);s+=`<circle cx="${f(a)}" cy="${f(b)}" r="${f(13+R()*9)}" fill="#c2cacf" opacity=".6"/>`;}
+    s+=`<text x="${x}" y="${y+11}" text-anchor="middle" font-size="34" font-family="${SERIF}" font-weight="700" fill="#5d686e">?</text>`;
+  }
   return s;
 }
-function hexPoly(h){return h.v.map(vi=>`${G.verts[vi].x.toFixed(1)},${G.verts[vi].y.toFixed(1)}`).join(' ');}
-function shade(c,f){const n=parseInt(c.slice(1),16);let r=n>>16,g=(n>>8)&255,b=n&255;r=Math.round(r*f);g=Math.round(g*f);b=Math.round(b*f);return`rgb(${Math.min(255,r)},${Math.min(255,g)},${Math.min(255,b)})`;}
-function campSVG(x,y,col,s=1){return`<path transform="translate(${x},${y}) scale(${s})" d="M-9,8 L-9,-2 L0,-11 L9,-2 L9,8 Z" fill="${col}" stroke="#1d1209" stroke-width="2" stroke-linejoin="round"/><path transform="translate(${x},${y}) scale(${s})" d="M-9,-2 L0,-11 L9,-2" fill="none" stroke="${shade(col,0.65)}" stroke-width="2.5"/>`;}
-function townSVG(x,y,col){return`<path transform="translate(${x},${y})" d="M-14,10 L-14,-2 L-4,-2 L-4,-10 L3,-17 L10,-10 L10,-2 L14,-2 L14,10 Z" fill="${col}" stroke="#1d1209" stroke-width="2" stroke-linejoin="round"/><rect x="${x-9}" y="${y+2}" width="4" height="5" fill="#1d1209" opacity=".5"/><rect x="${x+1}" y="${y-7}" width="4" height="5" fill="#1d1209" opacity=".5"/>`;}
 
-function renderBoard(){
-  const hot=hotTargets(); const svg=$('#board');
-  const xs=G.verts.map(v=>v.x),ys=G.verts.map(v=>v.y);
-  const minX=Math.min(...xs)-10,minY=Math.min(...ys)-10,w=Math.max(...xs)-minX+10,h=Math.max(...ys)-minY+10;
-  svg.setAttribute('viewBox',`${minX} ${minY} ${w} ${h}`);
-  let s=`<defs><radialGradient id="gl" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></radialGradient>
-    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-opacity=".5"/></filter></defs>`;
-  // sea first then land (so land borders draw on top)
-  const order=G.hexes.map((h,i)=>i).sort((a,b)=>(G.hexes[a].type==='sea')-(G.hexes[b].type==='sea')).reverse();
-  for(const hi of order){const hx=G.hexes[hi],t=TER[hx.type]||TER.sea;
-    s+=`<g><polygon points="${hexPoly(hx)}" fill="${t.fill}" stroke="${hx.type==='sea'?'#336f9c':'#f0e2bd'}" stroke-width="${hx.type==='sea'?1:3}" stroke-linejoin="round"/>${motif(hx,hi)}${isLand(hx.type)?`<polygon points="${hexPoly(hx)}" fill="url(#gl)"/>`:''}</g>`;}
-  // harbors
+/* ---------- board ---------- */
+const flatHex=r=>Array.from({length:6},(_,i)=>{const a=Math.PI/3*i;return`${(r*Math.cos(a)).toFixed(1)},${(r*Math.sin(a)).toFixed(1)}`;}).join(' ');
+const insetPoly=(h,k)=>h.v.map(vi=>{const v=G.verts[vi];return`${(h.x+(v.x-h.x)*k).toFixed(1)},${(h.y+(v.y-h.y)*k).toFixed(1)}`;}).join(' ');
+function hexPoly(h){return insetPoly(h,1);}
+function frameR(){const N=Math.max(...G.hexes.map(h=>(Math.abs(h.q)+Math.abs(h.r)+Math.abs(h.q+h.r))/2));return N*S*SQ3+1.2*S;}
+function staticSVG(){
+  const Rf=frameR(),F=Rf+40;
+  let s=`<defs>
+  <pattern id="grain" patternUnits="userSpaceOnUse" width="160" height="160"><image href="${TX.grain}" width="160" height="160"/></pattern>
+  <pattern id="walnut" patternUnits="userSpaceOnUse" width="480" height="480"><image href="${TX.walnut}" width="480" height="480"/></pattern>
+  <linearGradient id="bevel" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
+  <linearGradient id="fbevel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a77a50" stop-opacity=".8"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
+  <radialGradient id="lit" cx="36%" cy="28%" r="85%"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient>
+  <radialGradient id="sea" cx="50%" cy="45%" r="62%"><stop offset="0" stop-color="#5893b0"/><stop offset=".7" stop-color="#477F9C"/><stop offset="1" stop-color="#2f5970"/></radialGradient>
+  <radialGradient id="tok" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fbf5e6"/><stop offset="1" stop-color="#e6dbbf"/></radialGradient>
+  <filter id="sh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="1.2" dy="2.2" stdDeviation="1.3" flood-color="#000" flood-opacity=".55"/></filter>
+  <filter id="tileSh" x="-10%" y="-10%" width="125%" height="125%"><feDropShadow dx="1.6" dy="3.2" stdDeviation="2.2" flood-color="#0a1820" flood-opacity=".65"/></filter>
+  <filter id="frameSh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#000" flood-opacity=".75"/></filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6"/></filter>
+  <filter id="soft4" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <polygon points="${flatHex(F)}" fill="url(#walnut)" stroke="#0d0704" stroke-width="3" stroke-linejoin="round" filter="url(#frameSh)"/>
+  <polygon points="${flatHex(F-3)}" fill="none" stroke="url(#fbevel)" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="${flatHex(F-14)}" fill="none" stroke="#0d0704" stroke-opacity=".5" stroke-width="1" stroke-linejoin="round"/>
+  <polygon points="${flatHex(Rf+9)}" fill="#1a1009" stroke="#7a5536" stroke-opacity=".6" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="${flatHex(Rf+4)}" fill="url(#sea)"/>
+  <polygon points="${flatHex(Rf+4)}" fill="url(#grain)" opacity=".8"/>
+  <polygon points="${flatHex(Rf+4)}" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="14" filter="url(#soft4)"/>`;
+  const R=rngFor(991);
+  G.hexes.forEach(h=>{if(h.type!=='sea')return;for(let k=0;k<2;k++){const x=h.x+(R()-.5)*60,y=h.y+(R()-.5)*48;
+    s+=`<path d="M${(x-9).toFixed(1)},${y.toFixed(1)}q4.5,-3.5 9,0t9,0" stroke="#a6cadb" stroke-opacity=".32" stroke-width="1.2" fill="none"/>`;}});
+  const clips=[],tiles=[];
+  G.hexes.forEach((h,hi)=>{if(h.type==='sea')return;const p=insetPoly(h,.955);
+    clips.push(`<clipPath id="c${hi}"><polygon points="${p}"/></clipPath>`);
+    tiles.push(`<polygon points="${p}" fill="${TER[h.type].fill}" filter="url(#tileSh)"/><g clip-path="url(#c${hi})">${terrain(h,hi)}<polygon points="${p}" fill="url(#grain)" opacity=".6"/><polygon points="${p}" fill="url(#lit)"/></g><polygon points="${insetPoly(h,.94)}" fill="none" stroke="url(#bevel)" stroke-width="2.6" stroke-linejoin="round"/>`);});
+  return s+`<defs>${clips.join('')}</defs>`+tiles.join('');
+}
+
+/* ---------- wooden pieces ---------- */
+function campSVG(x,y,c){const d=shade(c,.62),m=shade(c,.8),l=shade(c,1.25),e=shade(c,.42);
+  return`<ellipse cx="${x+3}" cy="${y+9}" rx="13" ry="4.2" fill="#000" opacity=".5" filter="url(#soft)"/>
+  <g transform="translate(${x},${y})" stroke="${e}" stroke-width=".8" stroke-linejoin="round">
+  <polygon points="7,8 7,-1 12,-4 12,5" fill="${d}"/><polygon points="0,-9 7,-1 12,-4 5,-12" fill="${m}"/>
+  <polygon points="-7,8 -7,-1 0,-9 7,-1 7,8" fill="${c}"/>
+  <path d="M-7,2.5H7M-7,5.5H7M9,1L11,-.2" stroke="${d}" stroke-opacity=".45" stroke-width=".6"/>
+  <path d="M-7,-1L0,-9" stroke="${l}" stroke-width="1.3"/><rect x="-1.7" y="2.5" width="3.4" height="5.5" fill="${e}" stroke="none"/></g>`;}
+function townSVG(x,y,c){const d=shade(c,.62),m=shade(c,.8),l=shade(c,1.25),e=shade(c,.42);
+  return`<ellipse cx="${x+4}" cy="${y+11}" rx="20" ry="5" fill="#000" opacity=".5" filter="url(#soft)"/>
+  <g transform="translate(${x},${y})" stroke="${e}" stroke-width=".8" stroke-linejoin="round">
+  <polygon points="-7,-8 0,0 4,-3 -3,-11" fill="${m}"/>
+  <polygon points="-14,10 -14,0 -7,-8 0,0 0,10" fill="${c}"/><path d="M-14,0L-7,-8" stroke="${l}" stroke-width="1.3"/>
+  <polygon points="12,10 12,-1 16,-4 16,7" fill="${d}"/><polygon points="0,-1 12,-1 16,-4 4,-4" fill="${m}"/>
+  <polygon points="0,10 0,-1 12,-1 12,10" fill="${c}"/>
+  <polygon points="9,-1 9,-13 12,-15 12,-3.5" fill="${d}"/><polygon points="4,-1 4,-13 9,-13 9,-1" fill="${c}"/>
+  <polygon points="3.5,-13 6.5,-21 9.5,-13" fill="${l}"/><polygon points="9.5,-13 6.5,-21 12.5,-15" fill="${m}"/>
+  <path d="M-14,4H0M0,4.5H12" stroke="${d}" stroke-opacity=".45" stroke-width=".6"/>
+  <g fill="${e}" stroke="none"><rect x="-9" y="3" width="3.2" height="7"/><rect x="5.6" y="-9" width="1.8" height="3"/><rect x="2.5" y="2" width="2.4" height="2.6"/><rect x="7.5" y="2" width="2.4" height="2.6"/></g></g>`;}
+function pathSVG(a,b,c){
+  const x1=a.x+(b.x-a.x)*.2,y1=a.y+(b.y-a.y)*.2,x2=b.x+(a.x-b.x)*.2,y2=b.y+(a.y-b.y)*.2,L=Math.hypot(x2-x1,y2-y1);
+  let ux=-(y2-y1)/L,uy=(x2-x1)/L;if(uy>0){ux=-ux;uy=-uy;}
+  const ln=(dx,dy,col,w,extra='')=>`<line x1="${(x1+dx).toFixed(1)}" y1="${(y1+dy).toFixed(1)}" x2="${(x2+dx).toFixed(1)}" y2="${(y2+dy).toFixed(1)}" stroke="${col}" stroke-width="${w}" ${extra}/>`;
+  return ln(1.5,3,'#000',8,'opacity=".45" filter="url(#soft)"')+ln(0,0,shade(c,.42),8.5)+ln(0,0,c,6.4)+ln(-ux*.8,-uy*.8,shade(c,.78),.7,'stroke-dasharray="7 3 11 4" opacity=".8"')+ln(ux*2,uy*2,shade(c,1.35),1.3,'opacity=".75"');
+}
+function shipSVG(a,b,c){
+  const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI,up=Math.abs(ang)>90?ang+180:ang;
+  return`<line x1="${a.x+(b.x-a.x)*.2}" y1="${a.y+(b.y-a.y)*.2}" x2="${b.x+(a.x-b.x)*.2}" y2="${b.y+(a.y-b.y)*.2}" stroke="${c}" stroke-width="2.2" stroke-dasharray="4 4" opacity=".75"/>
+  <g transform="translate(${mx},${my}) rotate(${up})"><ellipse cx="2" cy="9" rx="15" ry="3.2" fill="#000" opacity=".4" filter="url(#soft)"/>
+  <path d="M-14,1 L14,1 L9,8 L-9,8Z" fill="#7a5232" stroke="#3b2414" stroke-width=".9"/><path d="M-12.6,3H12.6" stroke="${c}" stroke-width="2"/>
+  <path d="M0,1V-16" stroke="#3b2414" stroke-width="1.3"/><path d="M1,-15 Q10,-8 1,-1Z" fill="#efe6d0" stroke="#9c8f72" stroke-width=".7"/><path d="M-1,-15 Q-8,-9 -1,-3Z" fill="#e2d7bd" stroke="#9c8f72" stroke-width=".7"/>
+  <path d="M0,-16 L6,-14.5 L0,-13Z" fill="${c}"/></g>`;}
+function pawnSVG(x,y,body,dark){
+  return`<ellipse cx="${x+3}" cy="${y+13}" rx="10" ry="3.4" fill="#000" opacity=".55" filter="url(#soft)"/>
+  <ellipse cx="${x}" cy="${y+11}" rx="9" ry="3.6" fill="${dark}"/>
+  <path d="M${x-7},${y+11}C${x-7},${y+2} ${x-3},${y-1} ${x-3.6},${y-6}L${x+3.6},${y-6}C${x+3},${y-1} ${x+7},${y+2} ${x+7},${y+11}Z" fill="${body}"/>
+  <circle cx="${x}" cy="${y-10.5}" r="5.6" fill="${body}"/>
+  <path d="M${x-5},${y+9}C${x-5},${y+2} ${x-2},${y-1} ${x-2.4},${y-5}" stroke="#fff" stroke-opacity=".25" stroke-width="1.6" fill="none"/><circle cx="${x-1.8}" cy="${y-12.3}" r="1.6" fill="#fff" opacity=".3"/>`;}
+
+function dynamicSVG(){
+  const hot=hotTargets();let s='';
   for(const e of G.edges){if(!e.harbor)continue;const sea=G.hexes[e.hexes.find(h=>G.hexes[h].type==='sea')];
-    const a=G.verts[e.v[0]],b=G.verts[e.v[1]],mx=(a.x+b.x)/2,my=(a.y+b.y)/2,px=mx+(sea.x-mx)*0.5,py=my+(sea.y-my)*0.5;
-    s+=`<line x1="${a.x}" y1="${a.y}" x2="${px}" y2="${py}" stroke="#7a5230" stroke-width="5"/><line x1="${b.x}" y1="${b.y}" x2="${px}" y2="${py}" stroke="#7a5230" stroke-width="5"/>
-      <circle cx="${px}" cy="${py}" r="15" fill="${e.harbor==='any'?'#f3e6c8':RCOL[e.harbor]}" stroke="#4a2f1b" stroke-width="2" filter="url(#sh)"/>
-      <text x="${px}" y="${py+(e.harbor==='any'?4:-1)}" text-anchor="middle" font-size="${e.harbor==='any'?11:12}" font-weight="700" fill="${e.harbor==='any'?'#2b1d12':'#fff'}">${e.harbor==='any'?'3:1':RI[e.harbor]}</text>
-      ${e.harbor==='any'?'':`<text x="${px}" y="${py+10}" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">2:1</text>`}`;}
-  // tokens
-  G.hexes.forEach((hx,hi)=>{if(!hx.num||!isLand(hx.type))return;const red=hx.num===6||hx.num===8,last=G.lastRoll&&G.lastRoll.sum===hx.num;
-    s+=`<circle cx="${hx.x}" cy="${hx.y}" r="18" fill="${last?'#fff7c2':'#f6ecd2'}" stroke="${last?'#e7a92a':'#8a6b3c'}" stroke-width="${last?3:1.5}" filter="url(#sh)"/>
-      <text x="${hx.x}" y="${hx.y+5}" text-anchor="middle" font-family="Georgia" font-size="${red?19:17}" font-weight="700" fill="${red?'#b3261e':'#2b1d12'}">${hx.num}</text>
-      <g fill="${red?'#b3261e':'#2b1d12'}">${Array.from({length:pips(hx.num)},(_,k)=>`<circle cx="${hx.x+(k-(pips(hx.num)-1)/2)*4}" cy="${hx.y+11}" r="1.4"/>`).join('')}</g>`;});
-  // merchant
-  if(G.merchant){const hx=G.hexes[G.merchant.hex],c=G.players[G.merchant.owner].color;
-    s+=`<g transform="translate(${hx.x+24},${hx.y-20})" filter="url(#sh)"><circle r="12" fill="#f3e6c8" stroke="${c}" stroke-width="3"/><text y="5" text-anchor="middle" font-size="14">🐫</text></g>`;}
-  // storm
-  if(G.storm!=null){const hx=G.hexes[G.storm];
-    s+=`<g transform="translate(${hx.x},${hx.y-4})" filter="url(#sh)" pointer-events="none"><circle cx="-10" cy="-4" r="11" fill="#3b3f4a"/><circle cx="6" cy="-9" r="13" fill="#2f333d"/><circle cx="12" cy="1" r="10" fill="#3b3f4a"/><rect x="-18" y="-2" width="36" height="10" rx="5" fill="#353944"/>
-      <path d="M0,6 L-5,17 L1,16 L-3,27 L7,12 L1,13 L5,6Z" fill="#ffd23f"/></g>`;}
-  // edges
-  for(const e of G.edges){if(!e.r)continue;const a=G.verts[e.v[0]],b=G.verts[e.v[1]],c=G.players[e.r.p].color;
-    const x1=a.x+(b.x-a.x)*0.18,y1=a.y+(b.y-a.y)*0.18,x2=b.x+(a.x-b.x)*0.18,y2=b.y+(a.y-b.y)*0.18;
-    if(e.r.kind==='path')s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1d1209" stroke-width="10" stroke-linecap="round"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="6.5" stroke-linecap="round"/>`;
-    else{const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
-      s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="3" stroke-dasharray="5 4" opacity=".9"/>
-      <g transform="translate(${mx},${my}) rotate(${ang})" filter="url(#sh)"><path d="M-13,1 L13,1 L8,8 L-8,8Z" fill="${c}" stroke="#1d1209" stroke-width="1.6"/><path d="M-1,0 L-1,-15 L10,-2 Z" fill="#f6efdc" stroke="#1d1209" stroke-width="1.2"/></g>`;}}
-  // hot edges
+    const a=G.verts[e.v[0]],b=G.verts[e.v[1]],mx=(a.x+b.x)/2,my=(a.y+b.y)/2,px=mx+(sea.x-mx)*.5,py=my+(sea.y-my)*.5;
+    for(const v of[a,b]){const qx=v.x+(px-v.x)*.72,qy=v.y+(py-v.y)*.72;
+      s+=`<line x1="${v.x}" y1="${v.y}" x2="${qx}" y2="${qy}" stroke="#000" stroke-opacity=".35" stroke-width="7" transform="translate(1,2.5)"/><line x1="${v.x}" y1="${v.y}" x2="${qx}" y2="${qy}" stroke="#5a3b22" stroke-width="7"/><line x1="${v.x}" y1="${v.y}" x2="${qx}" y2="${qy}" stroke="#a37a4f" stroke-width="5" stroke-dasharray="3.2 1"/>`;}
+    s+=`<g filter="url(#sh)"><circle cx="${px}" cy="${py}" r="14" fill="url(#tok)" stroke="#7d6b4c" stroke-width=".9"/></g>`;
+    s+=e.harbor==='any'?`<text x="${px}" y="${py+4.5}" text-anchor="middle" font-family="${SERIF}" font-size="13" font-weight="700" fill="#2a2419">3:1</text>`
+      :iconAt(e.harbor,px,py-3,15)+`<text x="${px}" y="${py+10}" text-anchor="middle" font-family="${SERIF}" font-size="8.5" font-weight="700" fill="#2a2419">2:1</text>`;}
+  G.hexes.forEach(hx=>{if(!hx.num||!isLand(hx.type))return;const red=hx.num===6||hx.num===8,last=G.lastRoll&&G.lastRoll.sum===hx.num,col=red?'#9E3B2A':'#2a2419',n=pips(hx.num);
+    s+=`${last?`<circle cx="${hx.x}" cy="${hx.y}" r="21.5" fill="none" stroke="#D0AE69" stroke-width="2.5"/>`:''}<g filter="url(#sh)"><circle cx="${hx.x}" cy="${hx.y}" r="17.5" fill="url(#tok)" stroke="#7d6b4c" stroke-width=".9"/></g>
+    <circle cx="${hx.x}" cy="${hx.y}" r="15" fill="none" stroke="#c4b48d" stroke-width=".6"/>
+    <text x="${hx.x}" y="${hx.y+5.5}" text-anchor="middle" font-family="${SERIF}" font-size="${red?22:20}" font-weight="700" fill="${col}">${hx.num}</text>
+    <g fill="${col}">${Array.from({length:n},(_,k)=>`<circle cx="${(hx.x+(k-(n-1)/2)*3.6).toFixed(1)}" cy="${hx.y+11.2}" r="1.15"/>`).join('')}</g>`;});
+  if(G.merchant){const hx=G.hexes[G.merchant.hex],c=G.players[G.merchant.owner].color;s+=pawnSVG(hx.x-24,hx.y+2,'#b48a56','#7a5a34')+`<circle cx="${hx.x-24}" cy="${hx.y+4}" r="2.4" fill="${c}" stroke="#3b2414" stroke-width=".6"/>`;}
+  if(G.storm!=null){const hx=G.hexes[G.storm];s+=`<g pointer-events="none">${pawnSVG(hx.x+24,hx.y+2,'#3a3f45','#24282c')}</g>`;}
+  for(const e of G.edges){if(!e.r)continue;const a=G.verts[e.v[0]],b=G.verts[e.v[1]],c=G.players[e.r.p].color;s+=e.r.kind==='path'?pathSVG(a,b,c):shipSVG(a,b,c);}
   hot.e.forEach(ei=>{const e=G.edges[ei],a=G.verts[e.v[0]],b=G.verts[e.v[1]];
-    s+=`<line class="hot pv" data-k="e" data-i="${ei}" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#fff" stroke-width="11" stroke-linecap="round" opacity=".8"/>`;});
-  // buildings
-  for(const v of G.verts){if(!v.b)continue;const c=G.players[v.b.p].color;
-    s+=`<g filter="url(#sh)">${v.b.kind==='town'?townSVG(v.x,v.y,c):campSVG(v.x,v.y,c)}</g>`;}
+    s+=`<line class="hot pv" data-k="e" data-i="${ei}" x1="${a.x+(b.x-a.x)*.15}" y1="${a.y+(b.y-a.y)*.15}" x2="${b.x+(a.x-b.x)*.15}" y2="${b.y+(a.y-b.y)*.15}" stroke="#D0AE69" stroke-width="10" stroke-linecap="round" opacity=".75"/>`;});
+  const bs=G.verts.filter(v=>v.b).sort((a,b)=>a.y-b.y);
+  for(const v of bs){const c=G.players[v.b.p].color;s+=v.b.kind==='town'?townSVG(v.x,v.y,c):campSVG(v.x,v.y,c);}
   hot.v.forEach(vi=>{const v=G.verts[vi];
-    s+=`<circle class="hot pv" data-k="v" data-i="${vi}" cx="${v.x}" cy="${v.y}" r="${G.mode==='town'?17:10}" fill="#fff" fill-opacity=".75" stroke="#1d1209" stroke-width="1.5"/>`;});
+    s+=`<circle class="hot pv" data-k="v" data-i="${vi}" cx="${v.x}" cy="${v.y}" r="${G.mode==='town'?18:9.5}" fill="#D0AE69" fill-opacity=".35" stroke="#D0AE69" stroke-width="2.2"/>`;});
   hot.h.forEach(hi=>{const hx=G.hexes[hi];
-    s+=`<polygon class="hot" data-k="h" data-i="${hi}" points="${hexPoly(hx)}" fill="#fff" fill-opacity=".12" stroke="#ffe066" stroke-width="5"/>`;});
-  svg.innerHTML=s;
+    s+=`<polygon class="hot" data-k="h" data-i="${hi}" points="${insetPoly(hx,.93)}" fill="#D0AE69" fill-opacity=".14" stroke="#D0AE69" stroke-width="4" stroke-linejoin="round"/>`;});
+  return s;
+}
+let staticKey='';
+function renderBoard(){
+  makeTextures();
+  const svg=$('#board'),key=G.hexes.map(h=>h.type+(h.num||'')).join();
+  if(key!==staticKey||!$('#gd')){staticKey=key;const F=frameR()+40;
+    svg.setAttribute('viewBox',`${-F-16} ${(-F*.866-18).toFixed(1)} ${2*F+32} ${(F*1.732+36).toFixed(1)}`);
+    svg.innerHTML=`<g id="gs">${staticSVG()}</g><g id="gd"></g>`;}
+  $('#gd').innerHTML=dynamicSVG();
 }
 
 function renderPlayers(){
@@ -1072,12 +1218,12 @@ function renderPlayers(){
   $('#players').innerHTML=G.players.map(p=>{
     const me=viewer&&viewer.id===p.id, active=(G.sbp!=null?G.sbp:G.cur)===p.id;
     const v=me||G.winner?vp(p):vp(p,false);
-    return`<div class="pcard ${active?'active':''}"><div class="top"><span class="swatch" style="background:${p.color}"></span>${p.name}${p.ai?' <small style="font-weight:400;color:#8a7457">(AI)</small>':''}<span class="vp">${v}${me||G.winner?'':(allScrolls(p).length?'<small style="font-size:12px">+?</small>':'')}</span></div>
-    <div class="meta"><span>🂠 ${hand(p)} cards</span><span>📜 ${allScrolls(p).length} scrolls</span><span>🗡️ ${p.sentinels}</span><span>🛤️ ${longestFor(p.id)}</span>${G.opts.raiders?`<span>🛡️ ${p.wardens}</span>`:''}</div>
+    return`<div class="pcard ${active?'active':''}" style="--pc:${p.color}"><div class="top"><span class="swatch" style="background:${p.color}"></span>${p.name}${p.ai?' <small>AI</small>':''}<span class="vp">${v}${me||G.winner?'':(allScrolls(p).length?'<small style="font-size:12px">+?</small>':'')}</span></div>
+    <div class="meta"><span><b>${hand(p)}</b> cards</span><span><b>${allScrolls(p).length}</b> scrolls</span><span><b>${p.sentinels}</b> sentinels</span><span>route <b>${longestFor(p.id)}</b></span>${G.opts.raiders?`<span><b>${p.wardens}</b> wardens</span>`:''}</div>
     <div>${G.longest.owner===p.id?'<span class="badge y">Grand Route +2</span>':''}${G.army.owner===p.id?'<span class="badge">Strongest Guard +2</span>':''}${p.tokens.discover?`<span class="badge b">Discovery +${p.tokens.discover}</span>`:''}${p.tokens.shield?`<span class="badge g">Shield +${p.tokens.shield}</span>`:''}${G.merchant&&G.merchant.owner===p.id?'<span class="badge y">Merchant +1</span>':''}</div></div>`;}).join('');
   let t=`<div><b>Goal:</b> ${G.opts.target} points · Scrolls left: ${G.scrollDeck.length}</div>`;
-  if(G.opts.raiders)t+=`<div style="margin-top:6px"><b>⚓ Raider fleet</b> <span class="small">(strength ${G.verts.filter(v=>v.b&&v.b.kind==='town').length} · wardens ${G.players.reduce((s,p)=>s+p.wardens,0)})</span><div class="track">${Array.from({length:RAID_AT},(_,i)=>`<span class="${i<G.raid.track?'f':''}"></span>`).join('')}</div></div>`;
-  if(G.opts.almanac)t+=`<div class="small" style="margin-top:4px">📜 Almanac: ${G.almanac.length} cards left before a reshuffle</div>`;
+  if(G.opts.raiders)t+=`<div style="margin-top:6px"><b>Raider fleet</b> <span class="small">(strength ${G.verts.filter(v=>v.b&&v.b.kind==='town').length} · wardens ${G.players.reduce((s,p)=>s+p.wardens,0)})</span><div class="track">${Array.from({length:RAID_AT},(_,i)=>`<span class="${i<G.raid.track?'f':''}"></span>`).join('')}</div></div>`;
+  if(G.opts.almanac)t+=`<div class="small" style="margin-top:4px">Almanac: ${G.almanac.length} cards left before a reshuffle</div>`;
   $('#tracks').innerHTML=t;
 }
 function renderLog(){const el=$('#log');if(!el||!G)return;el.innerHTML=G.log.map(l=>`<div class="${l.cls||''}">${l.msg}</div>`).join('');}
@@ -1088,16 +1234,16 @@ function dieHTML(n,red,anim){return`<div class="die ${red?'red':''} ${anim?'roll
 function renderBar(){
   const p=actor(), viewer=viewerP(), r=G.lastRoll;
   let hint='';
-  $('#who').innerHTML=`<span style="color:${p.color==='#f4f1e6'?'#fff':p.color}">●</span> <b>${p.name}</b><br><small>${G.phase==='setup'?'Settling':G.sbp!=null?'Building between turns':'Round '+G.round}</small>`;
-  $('#dice').innerHTML=!r?'':G.opts.almanac?`<div class="acard ${r.anim?'die roll':''}" style="${r.anim?'display:block;width:auto;height:auto':''}"><b>${r.sum}</b><small>${r.ev?EVENTS[r.ev].name:(r.raid&&G.opts.raiders?'⚓ raiders':'&nbsp;')}</small></div>`
+  $('#who').innerHTML=`<span class="swatch" style="display:inline-block;vertical-align:-4px;background:${p.color}"></span> <b>${p.name}</b><br><small>${G.phase==='setup'?'Settling':G.sbp!=null?'Building between turns':'Round '+G.round}</small>`;
+  $('#dice').innerHTML=!r?'':G.opts.almanac?`<div class="acard ${r.anim?'die roll':''}" style="${r.anim?'display:block;width:auto;height:auto':''}"><b>${r.sum}</b><small>${r.ev?EVENTS[r.ev].name:(r.raid&&G.opts.raiders?'raiders advance':'&nbsp;')}</small></div>`
     :dieHTML(r.a,false,r.anim)+dieHTML(r.b,true,r.anim);
-  $('#hand').innerHTML=viewer?RES.map(res=>`<div class="rc ${viewer.hand[res]?'':'zero'}" style="border-color:${RCOL[res]};background:linear-gradient(${RCOL[res]}33,#fffaf0 60%)" title="${RN[res]}"><span class="ic">${RI[res]}</span><span class="n">${viewer.hand[res]}</span><span class="lab">${RN[res]}</span></div>`).join(''):'';
+  $('#hand').innerHTML=viewer?RES.map(res=>`<div class="rc ${viewer.hand[res]?'':'zero'}" title="${RN[res]}"><span class="band" style="background:${RCOL[res]}"></span><span class="ic">${RI[res]}</span><span class="lab">${RN[res]}</span><span class="n">${viewer.hand[res]}</span></div>`).join(''):'';
   const A=$('#actions'); let h='';
   const myTurn=!p.ai&&!G.busy&&!G.winner&&!G.pickRes;
   if(G.phase==='setup'){ hint=p.ai?`${p.name} is settling…`:G.mode==='setupCamp'?'Place a camp on a glowing corner':'Place a path next to your new camp'; }
   else if(G.sbp!=null){
     hint=p.ai?`${p.name} is building…`:'Building between turns: build, then press Done';
-    if(!p.ai)h+=buildBtns(p,myTurn)+`<button data-a="scrolls">📜 Scrolls</button><button class="primary" data-a="sbpdone" ${G.busy?'disabled':''}>Done</button>`;
+    if(!p.ai)h+=buildBtns(p,myTurn)+`<button data-a="scrolls">Scrolls</button><button class="primary" data-a="sbpdone" ${G.busy?'disabled':''}>Done</button>`;
   }else if(p.ai){hint=`${p.name} is thinking…`;}
   else{
     const rolled=G.ts.rolled;
@@ -1106,23 +1252,23 @@ function renderBar(){
     else if(G.mode)hint=`Choose where to build: ${G.mode}`;
     else if(!rolled)hint=G.opts.almanac?'Draw from the Almanac':'Roll the dice';
     else hint='Trade, build, or end your turn';
-    if(!rolled)h+=`<button class="primary" data-a="roll" ${myTurn?'':'disabled'}>${G.opts.almanac?'📜 Draw':'🎲 Roll'}</button><button data-a="scrolls" ${myTurn?'':'disabled'}>📜 Scrolls (${allScrolls(p).length})</button>`;
+    if(!rolled)h+=`<button class="primary" data-a="roll" ${myTurn?'':'disabled'}>${G.opts.almanac?'Draw card':'Roll dice'}</button><button data-a="scrolls" ${myTurn?'':'disabled'}>Scrolls (${allScrolls(p).length})</button>`;
     else{
       h+=buildBtns(p,myTurn);
-      if(G.ts.freePath)h+=`<button data-a="free" ${myTurn?'':'disabled'} class="${G.mode==='path'?'on':''}">🛠️ Free path</button>`;
-      h+=`<button data-a="trade" ${myTurn?'':'disabled'}>⚖️ Trade</button><button data-a="scrolls" ${myTurn?'':'disabled'}>📜 Scrolls (${allScrolls(p).length})</button><button class="primary" data-a="end" ${myTurn?'':'disabled'}>End turn ▶</button>`;
+      if(G.ts.freePath)h+=`<button data-a="free" ${myTurn?'':'disabled'} class="${G.mode==='path'?'on':''}">Free path</button>`;
+      h+=`<button data-a="trade" ${myTurn?'':'disabled'}>Trade</button><button data-a="scrolls" ${myTurn?'':'disabled'}>Scrolls (${allScrolls(p).length})</button><button class="primary" data-a="end" ${myTurn?'':'disabled'}>End turn</button>`;
     }
   }
-  if(G.mode&&!G.pickRes&&myTurn)h+=`<button data-a="cancel">✕ Cancel</button>`;
+  if(G.mode&&!G.pickRes&&myTurn)h+=`<button data-a="cancel">Cancel</button>`;
   A.innerHTML=h;
   $('#hint').textContent=hint; $('#hint').style.display=hint?'block':'none';
 }
 function buildBtns(p,ok){
-  const b=(k,label,cost,legal)=>`<button data-a="b:${k}" class="${G.mode===k?'on':''}" ${ok&&can(p,cost)&&legal?'':'disabled'} title="${resList(cost)}">${label}</button>`;
-  let h=b('path','🛤️ Path',COST.path,legalPath(p).length)+b('camp','🏠 Camp',COST.camp,legalCamp(p).length)+b('town','🏰 Town',COST.town,legalTown(p).length);
-  if(G.opts.sea)h+=b('ship','⛵ Ship',COST.ship,legalShip(p).length);
-  if(G.opts.raiders)h+=`<button data-a="warden" ${ok&&can(p,COST.warden)&&p.wardens<MAXWARDEN?'':'disabled'} title="${resList(COST.warden)}">🛡️ Warden</button>`;
-  h+=`<button data-a="buyscroll" ${ok&&can(p,COST.scroll)&&G.scrollDeck.length?'':'disabled'} title="${resList(COST.scroll)}">📜 Buy scroll</button>`;
+  const b=(k,label,cost,legal)=>`<button data-a="b:${k}" class="${G.mode===k?'on':''}" ${ok&&can(p,cost)&&legal?'':'disabled'} title="${Object.entries(cost).map(([r,n])=>n+' '+RN[r]).join(', ')}">${label}</button>`;
+  let h=b('path','Path',COST.path,legalPath(p).length)+b('camp','Camp',COST.camp,legalCamp(p).length)+b('town','Town',COST.town,legalTown(p).length);
+  if(G.opts.sea)h+=b('ship','Ship',COST.ship,legalShip(p).length);
+  if(G.opts.raiders)h+=`<button data-a="warden" ${ok&&can(p,COST.warden)&&p.wardens<MAXWARDEN?'':'disabled'} title="Iron, Grain, Flax">Warden</button>`;
+  h+=`<button data-a="buyscroll" ${ok&&can(p,COST.scroll)&&G.scrollDeck.length?'':'disabled'} title="Flax, Grain, Iron">Buy scroll</button>`;
   return h;
 }
 function render(){if(!G)return;renderBoard();renderPlayers();renderBar();}
